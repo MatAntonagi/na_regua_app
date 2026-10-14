@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-type DayHours = {
+export type DayHours = {
   active: boolean;
   open: string;
   closed: string;
