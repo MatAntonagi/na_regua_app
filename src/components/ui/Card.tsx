@@ -1,3 +1,5 @@
+import { cn } from "@/src/lib/utils";
+
 interface CardProps {
   variant?: "dark" | "light";
   className?: string;
@@ -6,8 +8,8 @@ interface CardProps {
 
 export function Card({ children, variant = "light", className }: CardProps) {
   const variants = {
-    dark: "bg-ink p-[22px] rounded-lg",
-    light: "bg-paper p-4 rounded-[14px] border border-border",
+    dark: "bg-ink p-4 rounded-lg",
+    light: "bg-paper p-4 rounded-lg border border-border",
   };
-  return <div className={` ${variants[variant]} ${className}`}>{children}</div>;
+  return <div className={cn(variants[variant], className)}>{children}</div>;
 }
