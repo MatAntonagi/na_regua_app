@@ -25,3 +25,14 @@ export function getInitials(name: string) {
     return `${parts[0][0].toUpperCase()}${parts[parts.length - 1][0].toUpperCase()}`; // pega a primeira letra do primeiro nome e a primeira letra do último nome
   }
 }
+
+export function formatLongDate(date: Date): string {
+  const text = new Intl.DateTimeFormat("pt-BR", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    timeZone: "America/Sao_Paulo",
+  }).format(date);
+
+  return text.charAt(0).toUpperCase() + text.slice(1); // Deixa a primeira letra maiuscula e junta com toda a frase
+}
