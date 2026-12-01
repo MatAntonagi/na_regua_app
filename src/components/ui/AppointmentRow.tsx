@@ -1,11 +1,13 @@
 import { getInitials } from "@/src/lib/format";
 import { Card } from "./Card";
+import { cn } from "@/src/lib/utils";
 
 export interface AppointmentRowProps {
   name: string;
   service: string;
-  time: string;
-  isNext: boolean;
+  time?: string;
+  isNext?: boolean;
+  className?: string;
 }
 
 export function AppointmentRow({
@@ -13,9 +15,10 @@ export function AppointmentRow({
   service,
   time,
   isNext,
+  className,
 }: AppointmentRowProps) {
   return (
-    <Card variant="light" className="flex items-center gap-3">
+    <Card variant="light" className={cn("flex items-center gap-3", className)}>
       <div
         className={`w-1 rounded-full self-stretch ${isNext ? "bg-accent" : "bg-border"}`}
       ></div>
@@ -28,7 +31,9 @@ export function AppointmentRow({
         <p className="text-h6 text-muted ">{service}</p>
       </div>
 
-      <p className="text-secondary font-bold text-ink text-right">{time}</p>
+      {time && (
+        <p className="text-secondary font-bold text-ink text-right">{time}</p>
+      )}
     </Card>
   );
 }

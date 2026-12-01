@@ -1,3 +1,16 @@
+import { TIMEZONE } from "../constants/time";
+import { tz } from "@date-fns/tz";
+import { addDays, format } from "date-fns";
+import { ptBR } from "date-fns/locale";
+
+const tzContext = tz(TIMEZONE);
+
+export type CalendarDay = {
+  key: string;
+  weekday: string;
+  day: string;
+};
+
 export function formatPhone(phone: string): string {
   const digits = phone.replace(/\D/g, "");
 
@@ -27,12 +40,26 @@ export function getInitials(name: string) {
 }
 
 export function formatLongDate(date: Date): string {
-  const text = new Intl.DateTimeFormat("pt-BR", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    timeZone: "America/Sao_Paulo",
-  }).format(date);
+  const text = format(date, "EEEE, dd 'de' MMMM 'de' yyyy", {
+    locale: ptBR,
+    in: tzContext,
+  });
 
   return text.charAt(0).toUpperCase() + text.slice(1); // Deixa a primeira letra maiuscula e junta com toda a frase
+}
+
+export function getNextDays(count: number): CalendarDay[] {
+  const days: CalendarDay[] = [];
+  const today = new Date();
+  for (let i = 0; i < count; i++) {
+    const date = addDays(today, i);
+    days.push({
+      key: format(date, "yyyy-MM-dd", { in: tzContext }),
+      weekday: format(date, "EEE", { locale: ptBR, in: tzContext })
+        .replace(".", "")
+        .toUpperCase(),
+      day: format(date, "dd", { in: tzContext }),
+    });
+  }
+  return days;
 }

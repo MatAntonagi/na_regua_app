@@ -8,7 +8,7 @@ export function BottomNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 flex justify-around bg-ink py-4 rounded-t-2xl">
+    <nav className="fixed bottom-0 inset-x-0 flex justify-around bg-ink py-4 rounded-t-2xl">
       {navItems.map((item) => {
         const isActive = pathname.startsWith(item.href);
         return (
