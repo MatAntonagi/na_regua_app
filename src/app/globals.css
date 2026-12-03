@@ -22,8 +22,8 @@
   --color-accent: var(--accent);
   --color-muted: var(--muted);
   --color-success: #8ed17a;
-  --color-danger: #791f1f;
-  --color-apple-gray: #e9e9ea;
+  --color-danger: var(--danger);
+  --color-switch-off: var(--switch-off);
   --color-active: #34c759;
   --radius-card: 14px;
   --radius-lg: 16px;
@@ -36,6 +36,8 @@
   --border: #e4e4e0;
   --accent: #ff4d1c;
   --muted: #6b6b66;
+  --danger: #791f1f;
+  --switch-off: #d1d1d6;
 }
 
 .dark {
@@ -45,6 +47,8 @@
   --border: #2e2e2a;
   --accent: #ff6b3d;
   --muted: #a0a09a;
+  --danger: #f08c8c;
+  --switch-off: #d1d1d652;
 }
 
 body {

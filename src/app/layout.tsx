@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pt-BR" suppressHydrationWarning>
-      <body className="min-h-full flex flex-col">
+      <body className="relative flex flex-col">
         <ThemeProvider attribute="class" defaultTheme="system">
           <div className="relative h-50 bg-[#FFE600]">
             <svg
@@ -32,7 +32,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               />
             </svg>
           </div>
-          <div className="min-h-full z-10">{children}</div>
+          <div className="absolute w-full max-h-min top-[50%] z-10 ">
+            {children}
+          </div>
         </ThemeProvider>
       </body>
     </html>

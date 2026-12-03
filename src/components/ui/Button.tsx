@@ -2,7 +2,7 @@ import { ButtonHTMLAttributes } from "react";
 import { cn } from "@/src/lib/utils";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "outline" | "ghost";
+  variant?: "primary" | "outline" | "ghost" | "danger";
   size?: "md" | "sm";
   isLoading?: boolean;
   className?: string;
@@ -21,6 +21,7 @@ export function Button({
       "bg-ink text-paper hover:opacity-90 disabled:bg-border disabled:text-muted",
     outline: "border border-ink text-ink hover:bg-surface",
     ghost: "text-ink hover:bg-surface",
+    danger: "border border-danger/25 text-danger hover:bg-danger/10",
   };
   const sizes = {
     md: "px-6 py-4 text-body rounded-lg",
